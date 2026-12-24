@@ -7,13 +7,32 @@ Two pages, one repo:
 | Page                         | Use it to                                                          | Link                                                |
 | ---------------------------- | ------------------------------------------------------------------ | --------------------------------------------------- |
 | **Inspector** (`index.html`) | Audit one rules file: QC overview, per-gene logic, subnetwork      | https://goat8.github.io/Rules_validity/             |
-| **Compare** (`compare.html`) | Check that a **refactored** rules file reproduces the **original** | https://goat8.github.io/Rules_validity/compare.html |
+| **Compare** (`compare.html`) | Check a rules file against a **ground-truth case study** or an **original** run | https://goat8.github.io/Rules_validity/compare.html |
 
 Both run entirely in your browser. The files you open are parsed locally and **never uploaded anywhere**, so they are safe to use on unpublished data.
 
 ---
 
 ## Compare: original vs refactored rules
+
+### Ground-truth case studies
+
+The **Ground truth** pane on the left of the Compare page holds the two published AutoNetCan case studies. Pick one and its rules file and `Cytoscape.csv` load as the original, so you only add your own run.
+
+| Case study | Source | Network | Rules |
+| --- | --- | --- | --- |
+| **Breast cancer** (TCGA-BRCA) | Supplementary Data S1 | 7,194 nodes, 47,699 edges | 6,344 real, 850 Undefined |
+| **Prostate cancer** (TCGA-PRAD) | Supplementary Data S2 | 4,727 nodes, 38,196 edges | 4,268 real, 459 Undefined |
+
+The pane also shows each case study's configuration: node sources (DEGs, frequently mutated genes, CancerMine signature genes), enrichment libraries, how many genes were mapped and connected, network metrics, edge types, rule statistics, top hubs and the literature check. Each case study has its own link, e.g. `compare.html#gt=brca`.
+
+With your `Cytoscape.csv` added, a **Network** card compares nodes and edges (source, target and interaction type) by interaction type, so a missing edge type stands out.
+
+Both ground truths were built with the **truth-table** method. If your rules look like EM output, the page says so: the logic will differ even on an identical network, so read the network, coverage and regulator overlap instead of the match rate.
+
+The files live in `ground_truth/` and are the published files byte for byte, gzipped (the raw rules are 149 MB and 61 MB). To rebuild them from `Supplementary_Data_S1/` and `Supplementary_Data_S2/`, run `python ground_truth/build_ground_truth.py` from the repo root. The page needs to be served over HTTP (GitHub Pages or a local server) to load them.
+
+### Original vs refactored
 
 Drop the original `rules.txt` into the **Original** box and the refactored one into **Refactored**. Rules are matched **by logic, not by text**, so `A || B` and `B || A`, or `!A && !B` and `!(A || B)`, count as a match.
 

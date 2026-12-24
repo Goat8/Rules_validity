@@ -1,0 +1,361 @@
+{
+ "version": 1,
+ "case_studies": [
+  {
+   "id": "brca",
+   "title": "Breast cancer",
+   "short": "BRCA",
+   "supplement": "AutoNetCan Supplementary Data S1",
+   "tcga_project": "TCGA-BRCA",
+   "cancer": "breast cancer",
+   "boolean_method": "Truth table",
+   "acquisition": {
+    "degs": 1845,
+    "degs_up": 1159,
+    "degs_down": 686,
+    "mutated": 713,
+    "signature": 2197,
+    "signature_roles": {
+     "Oncogene": 1077,
+     "Driver": 473,
+     "Tumor Suppressor": 647
+    }
+   },
+   "enrichment": [
+    {
+     "from": "DEGs",
+     "library": "c2.cp.reactome.v2023.2.Hs.symbols",
+     "pathways": 159,
+     "genes": 7307
+    },
+    {
+     "from": "Frequently mutated",
+     "library": "c2.cp.reactome.v2023.2.Hs.symbols",
+     "pathways": 240,
+     "genes": 8178
+    },
+    {
+     "from": "Cancer Signature Genes",
+     "library": "c2.cp.reactome.v2023.2.Hs.symbols",
+     "pathways": 657,
+     "genes": 8417
+    },
+    {
+     "from": "DEGs",
+     "library": "h.all.v2023.2.Hs.symbols",
+     "pathways": 20,
+     "genes": 2646
+    },
+    {
+     "from": "Frequently mutated",
+     "library": "h.all.v2023.2.Hs.symbols",
+     "pathways": 29,
+     "genes": 3357
+    },
+    {
+     "from": "Cancer Signature Genes",
+     "library": "h.all.v2023.2.Hs.symbols",
+     "pathways": 94,
+     "genes": 3683
+    }
+   ],
+   "mapping": {
+    "input": 11963,
+    "mapped": 11747,
+    "unmapped": 216,
+    "pairs_found": 51131
+   },
+   "network": {
+    "nodes": 7194,
+    "edges": 47699,
+    "density": 0.0009217831826968895,
+    "components": 15,
+    "largest_component_fraction": 0.99596886294134,
+    "avg_degree": 13.260772866277453,
+    "diameter": 9,
+    "avg_path_length": 3.395822058263715,
+    "avg_clustering": 0.13810480519670637,
+    "degree_assortativity": -0.14631351857228705
+   },
+   "cytoscape": {
+    "edges": 51131,
+    "nodes": 7194,
+    "types": {
+     "activates": 22679,
+     "No Information": 15379,
+     "inhibits": 10104,
+     "Phosphorylates": 2969
+    }
+   },
+   "hubs": [
+    {
+     "gene": "MAPK1",
+     "degree": 685,
+     "in": 258,
+     "out": 427
+    },
+    {
+     "gene": "GSK3B",
+     "degree": 646,
+     "in": 97,
+     "out": 549
+    },
+    {
+     "gene": "SRC",
+     "degree": 598,
+     "in": 218,
+     "out": 380
+    },
+    {
+     "gene": "PRKCA",
+     "degree": 577,
+     "in": 118,
+     "out": 459
+    },
+    {
+     "gene": "MAPK14",
+     "degree": 572,
+     "in": 144,
+     "out": 428
+    },
+    {
+     "gene": "TP53",
+     "degree": 571,
+     "in": 274,
+     "out": 297
+    },
+    {
+     "gene": "SP1",
+     "degree": 537,
+     "in": 51,
+     "out": 486
+    },
+    {
+     "gene": "CDK1",
+     "degree": 533,
+     "in": 47,
+     "out": 486
+    },
+    {
+     "gene": "MAPK3",
+     "degree": 525,
+     "in": 215,
+     "out": 310
+    },
+    {
+     "gene": "CDK2",
+     "degree": 477,
+     "in": 76,
+     "out": 401
+    }
+   ],
+   "rules": {
+    "targets": 7194,
+    "real": 6344,
+    "undefined": 850,
+    "too_many": 0,
+    "constant": 0,
+    "self_only": 408,
+    "regulators_median": 3.0,
+    "regulators_max": 381,
+    "terms_median": 6.0,
+    "terms_max": 555,
+    "bracketed_share": 0.648
+   },
+   "literature": {
+    "nodes": {
+     "total": 103,
+     "present": 101,
+     "absent": 1
+    },
+    "edges": {
+     "total": 434,
+     "direct": 161,
+     "indirect": 255,
+     "not_found": 18
+    }
+   },
+   "files": {
+    "rules": {
+     "path": "ground_truth/brca/TISON_Rules.txt.gz",
+     "bytes": 148926067,
+     "gz_bytes": 10160414
+    },
+    "edges": {
+     "path": "ground_truth/brca/Cytoscape.csv.gz",
+     "bytes": 1852421,
+     "gz_bytes": 266787
+    }
+   }
+  },
+  {
+   "id": "prostate",
+   "title": "Prostate cancer",
+   "short": "PRAD",
+   "supplement": "AutoNetCan Supplementary Data S2",
+   "tcga_project": "TCGA-PRAD",
+   "cancer": "prostate cancer",
+   "boolean_method": "Truth table",
+   "acquisition": {
+    "degs": 655,
+    "degs_up": 302,
+    "degs_down": 353,
+    "mutated": 705,
+    "signature": 1057,
+    "signature_roles": {
+     "Oncogene": 486,
+     "Tumor Suppressor": 331,
+     "Driver": 240
+    }
+   },
+   "enrichment": [
+    {
+     "from": "DEGs",
+     "library": "WikiPathway_2023_Human",
+     "pathways": 4,
+     "genes": 609
+    },
+    {
+     "from": "Frequently mutated",
+     "library": "WikiPathway_2023_Human",
+     "pathways": 202,
+     "genes": 5065
+    },
+    {
+     "from": "Cancer Signature Genes",
+     "library": "WikiPathway_2023_Human",
+     "pathways": 384,
+     "genes": 5092
+    }
+   ],
+   "mapping": {
+    "input": 6517,
+    "mapped": 6443,
+    "unmapped": 74,
+    "pairs_found": 41376
+   },
+   "network": {
+    "nodes": 4727,
+    "edges": 38196,
+    "density": 0.0017097734348764594,
+    "components": 9,
+    "largest_component_fraction": 0.996826740004231,
+    "avg_degree": 16.160778506452296,
+    "diameter": 8,
+    "avg_path_length": 3.1824687659810023,
+    "avg_clustering": 0.15788449685557007,
+    "degree_assortativity": -0.137123656954812
+   },
+   "cytoscape": {
+    "edges": 41376,
+    "nodes": 4727,
+    "types": {
+     "activates": 18646,
+     "No Information": 11827,
+     "inhibits": 8310,
+     "Phosphorylates": 2593
+    }
+   },
+   "hubs": [
+    {
+     "gene": "MAPK1",
+     "degree": 612,
+     "in": 239,
+     "out": 373
+    },
+    {
+     "gene": "GSK3B",
+     "degree": 536,
+     "in": 98,
+     "out": 438
+    },
+    {
+     "gene": "SRC",
+     "degree": 519,
+     "in": 197,
+     "out": 322
+    },
+    {
+     "gene": "PRKCA",
+     "degree": 505,
+     "in": 112,
+     "out": 393
+    },
+    {
+     "gene": "TP53",
+     "degree": 500,
+     "in": 234,
+     "out": 266
+    },
+    {
+     "gene": "MAPK14",
+     "degree": 495,
+     "in": 136,
+     "out": 359
+    },
+    {
+     "gene": "MAPK3",
+     "degree": 476,
+     "in": 195,
+     "out": 281
+    },
+    {
+     "gene": "SP1",
+     "degree": 442,
+     "in": 49,
+     "out": 393
+    },
+    {
+     "gene": "CDK1",
+     "degree": 420,
+     "in": 42,
+     "out": 378
+    },
+    {
+     "gene": "AKT1",
+     "degree": 400,
+     "in": 132,
+     "out": 268
+    }
+   ],
+   "rules": {
+    "targets": 4727,
+    "real": 4268,
+    "undefined": 459,
+    "too_many": 0,
+    "constant": 0,
+    "self_only": 238,
+    "regulators_median": 4.0,
+    "regulators_max": 277,
+    "terms_median": 11.0,
+    "terms_max": 250,
+    "bracketed_share": 0.71
+   },
+   "literature": {
+    "nodes": {
+     "total": 122,
+     "present": 122,
+     "absent": 0
+    },
+    "edges": {
+     "total": 402,
+     "direct": 231,
+     "indirect": 166,
+     "not_found": 5
+    }
+   },
+   "files": {
+    "rules": {
+     "path": "ground_truth/prostate/TISON_Rules.txt.gz",
+     "bytes": 61109415,
+     "gz_bytes": 4392814
+    },
+    "edges": {
+     "path": "ground_truth/prostate/Cytoscape.csv.gz",
+     "bytes": 1493699,
+     "gz_bytes": 210971
+    }
+   }
+  }
+ ]
+}

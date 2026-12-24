@@ -39,7 +39,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.wrap{max-width:1480px;margin:0 auto;padding:22px 20px 60px}
 h1,h2,h3,h4,h5{margin:0;text-wrap:balance;font-weight:600;letter-spacing:-.01em}
 a{color:var(--accent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -185,6 +185,63 @@ header.top{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:flex-end;justif
 .focus{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--ink);cursor:pointer}
 .ctag{margin-top:5px;font-size:11px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 
+/* layout + ground-truth side pane */
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px;box-shadow:var(--shadow)}
+@media(max-width:1000px){.side{position:static;max-height:none}}
+.sideh{font-size:16px}
+.sidenote{margin:4px 0 12px;font-size:12.5px;color:var(--ink-2)}
+.gtlist{display:flex;flex-direction:column;gap:8px}
+.gtcard{display:flex;flex-direction:column;gap:3px;text-align:left;padding:11px 13px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit}
+.gtcard:hover{border-color:var(--accent)}
+.gtcard.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.gtcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gtt{font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.gtid{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink-3)}
+.gts{font-size:12px;color:var(--ink-2)}
+.gtnums{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:12px;color:var(--ink-2)}
+.gtnums b{font-family:var(--mono);color:var(--ink);font-weight:600}
+.gtload{margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--accent)}
+.gtdet{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+.gtdet h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:16px 0 8px}
+.gtdet h4:first-child{margin-top:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12.5px;margin:0}
+.kv dt{color:var(--ink-2);margin:0}
+.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.kv dd b{font-family:var(--mono);font-weight:600}
+.kv dd small{display:block;color:var(--ink-3);font-size:11.5px}
+.funnel{display:flex;flex-direction:column;gap:6px}
+.fstep{font-size:12px;color:var(--ink-2)}
+.fstep .fb{height:8px;border-radius:4px;background:var(--accent);margin-bottom:3px;min-width:3px}
+.fstep b{font-family:var(--mono);color:var(--ink);font-weight:600}
+.etbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--surface-2)}
+.etbar span{background:var(--c)}
+.etleg{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-size:12px;color:var(--ink-2)}
+.etleg span{display:flex;align-items:center;gap:7px}
+.etleg span::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
+.etleg b{margin-left:auto;font-family:var(--mono);color:var(--ink);font-weight:600}
+.t-activates{--c:var(--ok)} .t-inhibits{--c:var(--bad)} .t-phosphorylates{--c:var(--plum)} .t-other{--c:var(--neutral)}
+.hubs{display:flex;flex-wrap:wrap;gap:5px}
+.hubs span{font-family:var(--mono);font-size:11.5px;padding:2px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border)}
+.hubs span i{font-style:normal;color:var(--ink-3);margin-left:4px}
+.sidefoot{margin-top:14px;font-size:11.5px;color:var(--ink-3)}
+body.gtmode #swapBtn{display:none}
+/* network table */
+.ntwrap{overflow-x:auto;margin-top:12px}
+.ntab{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.ntab th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:600;text-align:right;padding:6px 10px;border-bottom:1px solid var(--border)}
+.ntab th:first-child,.ntab td:first-child{text-align:left}
+.ntab td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ntab td:first-child{font-family:var(--sans)}
+.ntab tr.sub td:first-child{padding-left:24px;color:var(--ink-2)}
+.ntab td.hot{color:color-mix(in srgb,var(--warn) 80%,var(--ink));font-weight:600}
+.ntab tr.gone td{background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.ntab tr.gone td:nth-child(3){color:var(--bad);font-weight:600}
+.trunc{display:inline-block;margin-left:4px;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);font-style:italic}
+details.raw{margin-top:12px}
+details.raw summary{cursor:pointer;font-size:12.5px;color:var(--ink-2)}
+details.raw pre{margin:8px 0 0;max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:11.5px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px}
 details.how{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px 18px}
 details.how summary{cursor:pointer;font-weight:600;font-size:13.5px}
 details.how dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:14px 0 0;font-size:13px;align-items:baseline}
@@ -198,7 +255,7 @@ details.how dd{margin:0;color:var(--ink-2)}
   <header class="top">
     <div class="brand">
       <h1>GRN Rule Comparator</h1>
-      <p>Upload the original rules file and the refactored one. See which rules match, which are the same logic written differently, and which actually changed.</p>
+      <p>Compare your rules with a published ground-truth case study, or with your own original file. See which rules match, which are the same logic written differently, and which actually changed.</p>
     </div>
     <div class="headtools">
       <nav class="switch" aria-label="Tool">
@@ -209,6 +266,9 @@ details.how dd{margin:0;color:var(--ink-2)}
     </div>
   </header>
 
+  <div class="layout">
+  <aside class="side" id="side" aria-label="Ground truth case studies"><p class="sidenote">Loading case studies…</p></aside>
+  <main class="main">
   <div class="note" id="exNote" hidden></div>
 
   <section class="zones" aria-label="Rules files">
@@ -244,7 +304,9 @@ details.how dd{margin:0;color:var(--ink-2)}
   </div>
 
   <section id="results" aria-live="polite">
+    <div class="note" id="methodNote" hidden></div>
     <div class="verdict" id="verdict"></div>
+    <section class="causes" id="network" hidden aria-label="Network comparison"></section>
     <section class="causes" id="coverage" hidden aria-label="Node by node coverage"></section>
     <section class="causes" id="causes" hidden aria-label="Why rules differ"></section>
 
@@ -254,7 +316,7 @@ details.how dd{margin:0;color:var(--ink-2)}
         <button type="button" data-v="match" aria-pressed="false">Matches</button>
         <button type="button" data-v="all" aria-pressed="false">All</button>
       </div>
-      <input class="search" id="search" type="search" placeholder="Search target or gene…" aria-label="Search target or gene" autocomplete="off">
+      <input class="search" id="search" type="search" placeholder="Search target or regulator…" aria-label="Search target or regulator" autocomplete="off">
       <button class="btn" id="csvBtn" type="button" style="margin-left:auto">Export CSV</button>
     </div>
     <div class="fchips" id="fchips"></div>
@@ -283,15 +345,19 @@ details.how dd{margin:0;color:var(--ink-2)}
       <dt><b>Edges changed</b></dt><dd>Only with edges: the gene's available regulators changed, although all of those regulators exist in both networks.</dd>
       <dt><b>Not node-related</b> / <b>Same inputs, rule changed</b></dt><dd><b>From rules alone:</b> every regulator named in the rule exists in both networks. <b>With edges:</b> the gene had exactly the same available regulators in both runs, so the difference comes from the code or from other data such as expression.</dd>
       <dt><b>Can't tell from rules</b></dt><dd>One side is Too many source nodes, which lists no regulators. Add both Cytoscape.csv files to resolve it.</dd>
+      <dt><b>Ground truth</b></dt><dd>A published case study from the AutoNetCan paper (Supplementary Data S1 breast, S2 prostate): its rules file and Cytoscape.csv are loaded as the original, so you only add your own run. They were built with the <b>truth-table</b> method; an EM run will differ in logic even on the same network.</dd>
+      <dt><b>Network</b></dt><dd>With both Cytoscape.csv files: nodes and edges (source, target and interaction type) in each, shared, and only in one, split by interaction type.</dd>
     </dl>
   </details>
 
+  </main>
+  </div>
   <p class="foot">Everything runs in your browser. Nothing is uploaded.</p>
 </div>
 
 <script>
 /*CORE-START*/
-const CAP=512, EXH=12, SAMPLES=2048;
+const CAP=512, EXH=12, SAMPLES=2048, BIG=60000;
 const STATUS_ORDER=['different','lost','unverified','missing','added','gained','typechange','equivalent','identical'];
 const MATCH=new Set(['identical','equivalent']);
 
@@ -383,13 +449,29 @@ function canonStr(terms){
 }
 
 /* ---- truth-table / sampled check ---- */
+/* flat OR-of-AND rules (all truth-table output) become arrays of literal codes: index*2 + negated */
+function flatTerms(n,idx){
+  const lit=x=>x.k==='var'?idx.get(x.n)*2:x.k==='not'&&x.c[0].k==='var'?idx.get(x.c[0].n)*2+1:-1;
+  const term=x=>{if(x.k==='and'){const t=x.c.map(lit);return t.includes(-1)?null:Int32Array.from(t);}const l=lit(x);return l<0?null:Int32Array.of(l);};
+  const out=[];
+  for(const p of n.k==='or'?n.c:[n]){const t=term(p);if(!t)return null;out.push(t);}
+  return out;
+}
 function compile(n,idx){
+  const flat=flatTerms(n,idx);
+  if(flat)return a=>{
+    outer:for(let k=0;k<flat.length;k++){const t=flat[k];for(let i=0;i<t.length;i++){const c=t[i];if(a[c>>1]===(c&1))continue outer;}return 1;}
+    return 0;
+  };
+  return compileTree(n,idx);
+}
+function compileTree(n,idx){
   switch(n.k){
     case 'var':{const j=idx.get(n.n);return a=>a[j];}
     case 'const':return ()=>n.v;
-    case 'not':{const f=compile(n.c[0],idx);return a=>1-f(a);}
-    case 'and':{const fs=n.c.map(c=>compile(c,idx));return a=>{for(const f of fs)if(!f(a))return 0;return 1;};}
-    default:{const fs=n.c.map(c=>compile(c,idx));return a=>{for(const f of fs)if(f(a))return 1;return 0;};}
+    case 'not':{const f=compileTree(n.c[0],idx);return a=>1-f(a);}
+    case 'and':{const fs=n.c.map(c=>compileTree(c,idx));return a=>{for(const f of fs)if(!f(a))return 0;return 1;};}
+    default:{const fs=n.c.map(c=>compileTree(c,idx));return a=>{for(const f of fs)if(f(a))return 1;return 0;};}
   }
 }
 function semantic(fa,fb,n){
@@ -414,7 +496,7 @@ function compareRules(a,b){
     if(b.type==='expr')return {status:'gained',...info};
     return {status:'typechange',...info};
   }
-  if(norm(a.rhs)===norm(b.rhs))return {status:'identical',...info};
+  if(a.rhs===b.rhs||norm(a.rhs)===norm(b.rhs))return {status:'identical',...info};
   let A,B;
   try{A=parseExpr(a.rhs);B=parseExpr(b.rhs);}
   catch(e){return {status:'different',note:'Could not parse one side as Boolean logic, so the two were compared as plain text.',...info};}
@@ -424,9 +506,16 @@ function compareRules(a,b){
     else if(signLabel(e)!==signLabel(sb.get(g)))info.flipped.push(g);
   }
   for(const g of sb.keys())if(!sa.has(g))info.added.push(g);
-  let ca=null,cb=null;
-  try{ca=canonStr(normalizeDNF(dnfOf(A,false)));cb=canonStr(normalizeDNF(dnfOf(B,false)));}catch(e){ca=cb=null;}
-  if(ca!==null&&ca===cb)return {status:'equivalent',how:'normal form',...info};
+  if(a.rhs.length+b.rhs.length>BIG){
+    /* large truth-table rules: compare the sets of AND-terms (no absorption, which is too slow here) */
+    const ts=x=>{try{return dnfOf(x,false).map(t=>t.join('&')).sort().filter((v,i,arr)=>v!==arr[i-1]).join('|');}catch(e){return null;}};
+    const x=ts(A);
+    if(x!==null&&x===ts(B))return {status:'equivalent',how:'same terms',...info};
+  }else{
+    let ca=null,cb=null;
+    try{ca=canonStr(normalizeDNF(dnfOf(A,false)));cb=canonStr(normalizeDNF(dnfOf(B,false)));}catch(e){ca=cb=null;}
+    if(ca!==null&&ca===cb)return {status:'equivalent',how:'normal form',...info};
+  }
   const names=[...new Set([...varsOf(A),...varsOf(B)])].sort();
   const idx=new Map(names.map((g,i)=>[g,i]));
   const r=semantic(compile(A,idx),compile(B,idx),names.length);
@@ -437,11 +526,12 @@ function compareRules(a,b){
 /* ---- node missingness: is a mismatch caused by genes absent from the other network? ---- */
 function regsOf(r){
   if(!r||r.type!=='expr')return [];
-  try{return [...varsOf(parseExpr(r.rhs))];}
-  catch(e){return (r.rhs.match(/[^\s&|!()]+/g)||[]).filter(x=>!/^(&&|\|\||&|\||!|1|0|true|false)$/i.test(x));}
+  if(r._regs)return r._regs;
+  /* same names parseExpr would find, without building the tree (truth-table rules run to megabytes) */
+  return r._regs=[...new Set(r.rhs.match(/[^\s&|!()]+/g)||[])].filter(x=>!/^(1|0|true|false)$/i.test(x));
 }
-/* Cytoscape.csv writes NKX2-1 where rules files write NKX2_1, so nodes are compared with - as _ */
-const canon=g=>g.replace(/-/g,'_');
+/* Cytoscape.csv writes NKX2-1 and AC018755.2 where rules files write NKX2_1 and AC018755_2, so nodes are compared with - and . as _ */
+const canon=g=>g.replace(/[-.]/g,'_');
 /* a node = any gene named in the file, as a target or as a regulator */
 function nodeSet(rules,edges){
   const s=new Set();
@@ -574,6 +664,25 @@ function causeOf(row,ctx){
   }catch(e){}
   return out;
 }
+/* ---- network level: nodes and typed edges in each Cytoscape.csv ---- */
+function compareNetworks(eA,eB){
+  const net=e=>{const nodes=new Set(),keys=new Set();for(const [t,m] of e){nodes.add(t);for(const [k,g] of m){nodes.add(g);keys.add(t+'<'+k);}}return {nodes,keys};};
+  const a=net(eA),b=net(eB),typeOf=k=>k.slice(k.lastIndexOf('|')+1)||'(no type)';
+  const types=new Map(),row=t=>{if(!types.has(t))types.set(t,{a:0,b:0,both:0});return types.get(t);};
+  let both=0;
+  for(const k of a.keys){const r=row(typeOf(k));r.a++;if(b.keys.has(k)){r.both++;both++;}}
+  for(const k of b.keys)row(typeOf(k)).b++;
+  let nb=0;a.nodes.forEach(g=>{if(b.nodes.has(g))nb++;});
+  return {nodes:{a:a.nodes.size,b:b.nodes.size,both:nb},edges:{a:a.keys.size,b:b.keys.size,both},
+    types:[...types].sort((x,y)=>y[1].a+y[1].b-x[1].a-x[1].b)};
+}
+/* share of real rules written with bracketed terms: truth-table output has many, EM output none */
+function bracketShare(rules){
+  let real=0,br=0;
+  for(const r of rules.values())if(r.type==='expr'&&regsOf(r).length){real++;if(r.rhs.includes('('))br++;}
+  return real?br/real:0;
+}
+
 /* compare everything; eA/eB are optional edge maps (used only when both are given) */
 function makeCtx(A,B,eA,eB){
   const e=eA&&eB;
@@ -667,7 +776,7 @@ const causeDesc=k=>{
 const CAT_LABEL={both_rule:'Both have a real rule',rescue_undef:'Rescued: original Undefined',rescue_toomany:'Rescued: original Too many',orig_only:'Only original has a rule',both_none:'Neither has a rule',cat_other:'Rule vs constant'};
 const CAT_DESC={both_rule:'Compare these for overlap below',rescue_undef:'Refactored has a rule the original left Undefined',rescue_toomany:'Refactored has a rule where the original gave up',orig_only:'Refactored has no real rule here',both_none:'Undefined, Too many or constant on both sides',cat_other:'Refactored has a rule, the original a constant'};
 const SIM_LABEL={identical:'Same regulators',partial:'Partial overlap',disjoint:'No shared regulators',samelogic:'Same regulators, different logic'};
-const state={A:null,B:null,EA:null,EB:null,rows:[],view:'diff',chips:new Set(DIFFS),focus:null,sum:null,ctx:null,q:'',limit:100,open:new Set(),run:0};
+const state={gt:null,gtLoading:null,gtError:null,gtReq:0,A:null,B:null,EA:null,EB:null,rows:[],view:'diff',chips:new Set(DIFFS),focus:null,sum:null,ctx:null,q:'',limit:100,open:new Set(),run:0};
 
 /* ---- files ---- */
 function setFile(key,name,text,example){
@@ -676,12 +785,18 @@ function setFile(key,name,text,example){
   paintZone(key);
   compareAll();
 }
+/* leave ground-truth mode when the user supplies their own original */
+function dropGT(){
+  if(!state.gt)return;
+  state.gt=null;state.gtLoading=null;state.gtReq++;setHash(null);updateMode();renderSide();
+}
 function paintZone(key){
   const f=state[key];
   $('#zone'+key).classList.toggle('loaded',!!f);
   $('#name'+key).textContent=f?f.name:'No file';
-  if(!f){$('#meta'+key).textContent='';return;}
+  if(!f){$('#meta'+key).textContent=key==='A'&&state.gtLoading?state.gtLoading:'';if(key==='A'&&state.gtLoading){const c=caseById(state.gt);$('#nameA').textContent=c?c.title+' ground truth':'Ground truth';}return;}
   const bits=[`${fmt(f.rules.size)} rules`];
+  if(f.gt){const c=caseById(f.gt);if(c)bits.push(c.supplement);}
   if(f.dups)bits.push(`${f.dups} duplicate target${f.dups>1?'s':''} (last one used)`);
   if(f.skipped)bits.push(`${f.skipped} line${f.skipped>1?'s':''} skipped (no “=”)`);
   $('#meta'+key).textContent=bits.join(' · ');
@@ -703,6 +818,7 @@ function readFile(key,file){
   rd.onload=()=>{
     const text=String(rd.result);
     /* a Cytoscape.csv dropped on a rules box goes to the matching edges box */
+    if(key==='A'||key==='EA'||(key==='A'&&isEdgeFile(text)))dropGT();
     if(key[0]==='E')setEdges(key[1],file.name,text);
     else if(isEdgeFile(text))setEdges(key,file.name,text);
     else{
@@ -722,6 +838,7 @@ function readFile(key,file){
   zone.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)readFile(k,f);});
 });
 function loadExample(){
+  dropGT();
   state.A=state.B=state.EA=state.EB=null;paintEdges('A');paintEdges('B');
   setFile('A','example_original.txt',SAMPLE_A,true);
   setFile('B','example_refactored.txt',SAMPLE_B,true);
@@ -737,9 +854,10 @@ async function compareAll(){
   note.hidden=!anyEx;
   if(anyEx)note.innerHTML='Showing <strong>illustrative example data</strong> (a handful of rules chosen to show each kind of result). Drop your own original and refactored files above to replace it.';
   if(!state.A||!state.B){
-    state.run++;state.rows=[];state.focus=null;$('#coverage').hidden=$('#causes').hidden=true;
+    state.run++;state.rows=[];state.focus=null;$('#coverage').hidden=$('#causes').hidden=$('#network').hidden=$('#methodNote').hidden=true;
     $('#verdict').className='verdict';
-    $('#verdict').innerHTML='<div style="grid-column:1/-1;color:var(--ink-2)">Add both files to compare. '+(state.A||state.B?'One more to go.':'')+'</div>';
+    $('#verdict').innerHTML='<div style="grid-column:1/-1;color:var(--ink-2)">'+(state.gtLoading?'Loading the ground truth… '+esc(state.gtLoading):state.gt&&!state.B?'Add your rules file (and, optionally, your Cytoscape.csv) to compare it with the ground truth.':'Add both files to compare. '+(state.A||state.B?'One more to go.':''))+'</div>';
+    $('#network').hidden=true;$('#methodNote').hidden=true;
     $('#fchips').innerHTML='';$('#list').innerHTML='';
     return;
   }
@@ -763,7 +881,7 @@ async function compareAll(){
   rows.sort((x,y)=>STATUS_ORDER.indexOf(x.status)-STATUS_ORDER.indexOf(y.status)||x.target.localeCompare(y.target));
   state.rows=rows;state.ctx=ctx;state.sum=summarize(rows);state.focus=null;state.open=new Set();state.limit=100;
   setView(state.view==='custom'?'diff':state.view);
-  renderVerdict();renderCoverage();renderCauses();
+  renderMethod();renderVerdict();renderNetwork();renderCoverage();renderCauses();
 }
 
 /* one focus at a time: "cat:…", "sim:…" or "cause:…" */
@@ -790,6 +908,35 @@ const share=(n,d)=>!d?'–':n===d?'100%':n===0?'0%':(()=>{const p=100*n/d;return
 const tile=(f,cls,label,n,d,desc)=>`<button type="button" class="ctile ${cls}" data-f="${f}" aria-pressed="${state.focus===f}">
   <span class="ch">${label}</span><span class="cn">${fmt(n)}<small>${share(n,d)}</small></span>${desc?`<span class="cd">${desc}</span>`:''}</button>`;
 
+function renderNetwork(){
+  const el=$('#network'),ctx=state.ctx;
+  if(!ctx||!ctx.eA){el.hidden=true;return;}
+  const n=compareNetworks(ctx.eA,ctx.eB);
+  el.hidden=false;
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  const same=n.nodes.a===n.nodes.both&&n.nodes.b===n.nodes.both&&n.edges.a===n.edges.both&&n.edges.b===n.edges.both;
+  const gone=n.types.filter(([,r])=>r.a&&!r.b).map(([t,r])=>`${cap(t)} (${fmt(r.a)})`);
+  const extra=n.types.filter(([,r])=>r.b&&!r.a).map(([t,r])=>`${cap(t)} (${fmt(r.b)})`);
+  const tr=(label,r,cls)=>`<tr class="${cls||''}"><td>${label}</td><td>${fmt(r.a)}</td><td>${fmt(r.b)}</td><td>${fmt(r.both)}</td><td class="${r.a-r.both?'hot':''}">${fmt(r.a-r.both)}</td><td class="${r.b-r.both?'hot':''}">${fmt(r.b-r.both)}</td></tr>`;
+  el.innerHTML=`
+    <h3>Network: nodes and edges</h3>
+    <p class="csub">${same?'The two networks are <b>identical</b>: same nodes, same edges, same interaction types.':
+      `The refactored network has <b>${fmt(n.nodes.both)}</b> of the original's <b>${fmt(n.nodes.a)}</b> nodes and <b>${fmt(n.edges.both)}</b> of its <b>${fmt(n.edges.a)}</b> edges.`+
+      (gone.length?` It has none of the original's <b>${esc(gone.join(' or '))}</b> edges.`:'')+(extra.length?` Interaction types only in the refactored network: ${esc(extra.join(', '))}.`:'')} From the two Cytoscape.csv files; an edge is a source, target and interaction type.</p>
+    <div class="ntwrap"><table class="ntab"><thead><tr><th></th><th>Original</th><th>Refactored</th><th>Shared</th><th>Only original</th><th>Only refactored</th></tr></thead><tbody>
+      ${tr('Nodes',n.nodes)}${tr('Edges',n.edges)}
+      ${n.types.map(([t,r])=>tr(esc(cap(t)),r,'sub'+(r.a&&!r.b?' gone':''))).join('')}
+    </tbody></table></div>`;
+}
+function renderMethod(){
+  const el=$('#methodNote'),c=caseById(state.gt);
+  if(!c||!state.B||state.B.example){el.hidden=true;return;}
+  const mine=bracketShare(state.B.rules);
+  if(c.rules.bracketed_share>=0.3&&mine<0.05){
+    el.hidden=false;
+    el.innerHTML=`<b>Different Boolean methods.</b> Your rules look like EM output (none are written with bracketed terms), but this ground truth was built with the <b>truth-table</b> method (${Math.round(100*c.rules.bracketed_share)}% of its rules are bracketed). Rule logic will differ even on an identical network, so read the network, coverage and regulator overlap rather than the match rate. To test the logic itself, run your pipeline in truth-table mode.`;
+  }else el.hidden=true;
+}
 function renderCoverage(){
   const el=$('#coverage'),s=state.sum;
   if(!s||!s.shared){el.hidden=true;return;}
@@ -820,7 +967,7 @@ function renderCauses(){
   }
   const fit=[['Original',fitA],['Refactored',fitB]].filter(x=>x[1]!==null&&x[1]<0.995);
   const warn=fit.length?`<p class="warnline"><b>Check the edge files.</b> ${fit.map(([n,f])=>`${n}: only ${(100*f).toFixed(1)}% of the regulators used in its rules appear in its Cytoscape.csv`).join('; ')}. It may belong to a different run.</p>`:'';
-  const one=(state.EA&&!state.EA.bad)!==(state.EB&&!state.EB.bad)&&!e?'<p class="warnline">Only one edge file is loaded. Add both to compare the inputs.</p>':'';
+  const one=(state.EA&&!state.EA.bad)!==(state.EB&&!state.EB.bad)&&!e?`<p class="warnline">Only one edge file is loaded. Add ${state.EA&&!state.EA.bad?'the refactored':'the original'} Cytoscape.csv too, to compare the networks and the inputs.</p>`:'';
   const tiles=CAUSES.filter(k=>k==='nodes'||k==='other'||c[k]||(k==='mixed'&&!e));
   el.innerHTML=`
     <h3>Why do rules differ? Is it missing nodes?</h3>
@@ -893,21 +1040,33 @@ $('#fchips').addEventListener('click',e=>{
 $('#search').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();state.limit=100;renderList();});
 function visible(){
   const q=state.q;
-  return state.rows.filter(r=>state.chips.has(r.status)&&inFocus(r)&&(!q||r.target.toLowerCase().includes(q)||(r.a&&r.a.rhs.toLowerCase().includes(q))||(r.b&&r.b.rhs.toLowerCase().includes(q))));
+  return state.rows.filter(r=>state.chips.has(r.status)&&inFocus(r)&&(!q||r.target.toLowerCase().includes(q)||regsOf(r.a).some(g=>g.toLowerCase().includes(q))||regsOf(r.b).some(g=>g.toLowerCase().includes(q))));
 }
 
 /* ---- rendering rows ---- */
+const RULE_MAX=1200;
+const nTerms=r=>(r.rhs.match(/\|\|/g)||[]).length+1;
 function ruleHTML(r,hl){
   if(!r)return '<span class="marker">not present</span>';
   if(r.type!=='expr')return `<span class="marker">${esc(r.rhs)}</span>`;
-  return r.rhs.split(/(\s+|&&|\|\||&|\||!|\(|\))/).map(p=>{
+  let s=r.rhs,tail='';
+  if(s.length>RULE_MAX){
+    const cut=s.lastIndexOf(' ',RULE_MAX);s=s.slice(0,cut>0?cut:RULE_MAX);
+    tail=`<span class="trunc">… ${fmt(r.rhs.length)} characters, ${fmt(nTerms(r))} terms, ${fmt(regsOf(r).length)} regulators</span>`;
+  }
+  return s.split(/(\s+|&&|\|\||&|\||!|\(|\))/).map(p=>{
     if(!p)return '';
     if(p==='!')return '<span class="neg">!</span>';
     if(/^(&&|\|\||&|\|)$/.test(p))return `<span class="op">${p}</span>`;
     if(/^(\s+|\(|\))$/.test(p))return esc(p);
     const c=hl&&hl.get(p);
     return c?`<span class="g ${c}">${esc(p)}</span>`:esc(p);
-  }).join('');
+  }).join('')+tail;
+}
+const RAW_MAX=200000;
+function rawHTML(r,label){
+  if(!r||r.type!=='expr'||r.rhs.length<=RULE_MAX)return '';
+  return `<details class="raw"><summary>${label}: full rule text (${fmt(r.rhs.length)} characters)</summary><pre>${esc(r.rhs.slice(0,RAW_MAX))}${r.rhs.length>RAW_MAX?`\n… first ${fmt(RAW_MAX)} characters shown`:''}</pre></details>`;
 }
 function hlMaps(r){
   const ha=new Map(),hb=new Map();
@@ -980,7 +1139,7 @@ function detailHTML(r){
   return `<div class="detail">
     ${facts.length?`<div class="facts">${facts.map(f=>`<span>${f}</span>`).join('')}</div>`:''}
     <div class="dcols"><div><h5>Original, normalised</h5>${ladderHTML(r.a,ha)}</div><div><h5>Refactored, normalised</h5>${ladderHTML(r.b,hb)}</div></div>
-    ${ex}
+    ${ex}${rawHTML(r.a,'Original')}${rawHTML(r.b,'Refactored')}
     <p class="delta" style="margin:12px 0 0">Normalised = De Morgan applied, terms sorted, redundant terms removed. Dashed outline = regulator in only one version; solid purple = sign flipped.</p>
   </div>`;
 }
@@ -1015,11 +1174,13 @@ $('#list').addEventListener('keydown',e=>{
 /* ---- export & theme ---- */
 $('#csvBtn').onclick=()=>{
   try{
-    const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+    const CELL=32000;/* Excel's cell limit is 32,767 characters */
+    const q=s=>{s=String(s==null?'':s);if(s.length>CELL)s=s.slice(0,CELL)+` … [truncated, ${s.length} characters]`;return '"'+s.replace(/"/g,'""')+'"';};
     const lines=[['Target','Status','Coverage group','Cause','Regulator overlap (Jaccard)','Original','Refactored','Only in original','Only in refactored','Sign flipped','Agreement','Not a node in refactored','Not a node in original','Same inputs','Inputs lost','Inputs gained']];
     state.rows.forEach(r=>lines.push([r.target,LABEL[r.status],r.cat?CAT_LABEL[r.cat]:'',r.cause?causeLabel(r.cause):'',r.jac!==undefined?r.jac.toFixed(3):'',r.a?r.a.rhs:'',r.b?r.b.rhs:'',(r.removed||[]).join(' '),(r.added||[]).join(' '),(r.flipped||[]).join(' '),r.agree!==undefined?Math.round(r.agree*1000)/10+'%':'',(r.absentA||[]).join(' '),(r.absentB||[]).join(' '),r.inputs?(r.inputs.same?'yes':'no'):'',r.inputs?r.inputs.lost.map(k=>k.replace('|',':')).join(' '):'',r.inputs?r.inputs.gained.map(k=>k.replace('|',':')).join(' '):'']));
+    if(state.gt)lines[0]=lines[0].map(swapNames);
     const blob=new Blob([lines.map(l=>l.map(q).join(',')).join('\n')],{type:'text/csv'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rules_comparison.csv';document.body.appendChild(a);a.click();a.remove();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=state.gt?`rules_vs_${state.gt}_ground_truth.csv`:'rules_comparison.csv';document.body.appendChild(a);a.click();a.remove();
   }catch(e){alert('Could not export the CSV from this page.');}
 };
 $('#themeBtn').onclick=()=>{
@@ -1028,7 +1189,188 @@ $('#themeBtn').onclick=()=>{
   document.documentElement.setAttribute('data-theme',cur?(cur==='dark'?'light':'dark'):(dark?'light':'dark'));
 };
 
+/* ================= ground truth case studies ================= */
+let MANIFEST=null;
+const gtCache={};
+const caseById=id=>MANIFEST&&id?MANIFEST.case_studies.find(c=>c.id===id)||null:null;
+const mb=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
+const pctS=(n,d)=>d?Math.round(100*n/d)+'%':'–';
+function setHash(id){
+  try{history.replaceState(null,'',id?'#gt='+id:location.pathname+location.search);}catch(e){}
+}
+function updateMode(){document.body.classList.toggle('gtmode',!!state.gt);relabel(true);}
+
+function gtCard(c){
+  const on=state.gt===c.id;
+  return `<button type="button" class="gtcard${on?' on':''}" data-gt="${esc(c.id)}" aria-pressed="${on}">
+    <span class="gtt">${esc(c.title)}<span class="gtid">${esc(c.tcga_project)}</span></span>
+    <span class="gts">${esc(c.supplement)} · ${esc(c.boolean_method)} rules</span>
+    <span class="gtnums"><span><b>${fmt(c.network.nodes)}</b> nodes</span><span><b>${fmt(c.network.edges)}</b> edges</span><span><b>${fmt(c.rules.real)}</b> rules</span></span>
+    ${on&&state.gtLoading?`<span class="gtload" id="gtload">${esc(state.gtLoading)}</span>`:''}
+  </button>`;
+}
+function typeClass(t){t=t.toLowerCase();return t==='activates'||t==='inhibits'||t==='phosphorylates'?'t-'+t:'t-other';}
+function gtDetail(c){
+  if(!c)return '';
+  const a=c.acquisition,m=c.mapping,n=c.network,r=c.rules,cy=c.cytoscape,lit=c.literature;
+  const roles=Object.entries(a.signature_roles).map(([k,v])=>`${k.toLowerCase()} ${fmt(v)}`).join(' · ');
+  const steps=[['Acquired and enriched genes',m.input,''],['Mapped to known proteins',m.mapped,`${fmt(m.unmapped)} unmapped`],
+    ['Connected nodes in the network',n.nodes,`${fmt(n.edges)} edges`],['Targets with a real rule',r.real,`${fmt(r.undefined)} Undefined`]];
+  const types=Object.entries(cy.types);
+  const ln=lit.nodes,le=lit.edges;
+  return `<div class="gtdet">
+    <h4>Configuration</h4>
+    <dl class="kv">
+      <dt>Cancer</dt><dd>${esc(c.cancer||c.title)} <small>${esc(c.tcga_project)}</small></dd>
+      <dt>Boolean method</dt><dd><b>${esc(c.boolean_method)}</b></dd>
+      <dt>DEGs</dt><dd><b>${fmt(a.degs)}</b><small>${fmt(a.degs_up)} up · ${fmt(a.degs_down)} down</small></dd>
+      <dt>Frequently mutated</dt><dd><b>${fmt(a.mutated)}</b></dd>
+      <dt>Cancer signature genes</dt><dd><b>${fmt(a.signature)}</b><small>CancerMine: ${esc(roles)}</small></dd>
+      ${c.enrichment.map(e=>`<dt>Enrichment: ${esc(e.from)}</dt><dd><b>${fmt(e.pathways)}</b> pathways<small>${esc(e.library)}</small></dd>`).join('')}
+    </dl>
+    <h4>From genes to rules</h4>
+    <div class="funnel">${steps.map(([l,v,sub])=>`<div class="fstep"><div class="fb" style="width:${Math.max(2,100*v/steps[0][1])}%"></div><b>${fmt(v)}</b> ${l}${sub?` · ${sub}`:''}</div>`).join('')}</div>
+    <h4>Network</h4>
+    <dl class="kv">
+      <dt>Nodes</dt><dd><b>${fmt(n.nodes)}</b></dd>
+      <dt>Edges</dt><dd><b>${fmt(n.edges)}</b><small>${fmt(cy.edges)} typed edges in Cytoscape.csv</small></dd>
+      <dt>Average degree</dt><dd><b>${n.avg_degree.toFixed(1)}</b></dd>
+      <dt>Components</dt><dd><b>${fmt(n.components)}</b><small>largest holds ${(100*n.largest_component_fraction).toFixed(1)}%</small></dd>
+      <dt>Diameter · mean path</dt><dd><b>${n.diameter}</b> · <b>${n.avg_path_length.toFixed(2)}</b></dd>
+      <dt>Clustering</dt><dd><b>${n.avg_clustering.toFixed(3)}</b></dd>
+    </dl>
+    <h4>Edge types</h4>
+    <div class="etbar">${types.map(([t,v])=>`<span class="${typeClass(t)}" style="width:${100*v/cy.edges}%" title="${esc(t)}: ${fmt(v)}"></span>`).join('')}</div>
+    <div class="etleg">${types.map(([t,v])=>`<span class="${typeClass(t)}">${esc(t)}<b>${fmt(v)}</b></span>`).join('')}</div>
+    <h4>Rules</h4>
+    <dl class="kv">
+      <dt>Targets</dt><dd><b>${fmt(r.targets)}</b></dd>
+      <dt>Real rules</dt><dd><b>${fmt(r.real)}</b><small>${pctS(r.real,r.targets)} of targets</small></dd>
+      <dt>Undefined</dt><dd><b>${fmt(r.undefined)}</b></dd>
+      <dt>Only regulated by itself</dt><dd><b>${fmt(r.self_only)}</b></dd>
+      <dt>Regulators per rule</dt><dd>median <b>${r.regulators_median}</b> · max <b>${fmt(r.regulators_max)}</b></dd>
+      <dt>Terms per rule</dt><dd>median <b>${r.terms_median}</b> · max <b>${fmt(r.terms_max)}</b></dd>
+    </dl>
+    <h4>Top hubs (degree)</h4>
+    <div class="hubs">${c.hubs.map(h=>`<span>${esc(h.gene)}<i>${fmt(h.degree)}</i></span>`).join('')}</div>
+    ${ln||le?`<h4>Literature check</h4><dl class="kv">
+      ${ln?`<dt>Literature nodes in network</dt><dd><b>${fmt(ln.present)}</b> of ${fmt(ln.present+ln.absent)}</dd>`:''}
+      ${le?`<dt>Literature edges</dt><dd><b>${fmt(le.direct)}</b> direct · <b>${fmt(le.indirect)}</b> indirect<small>${fmt(le.not_found)} not found, of ${fmt(le.total)}</small></dd>`:''}
+    </dl>`:''}
+    <p class="sidefoot">Files: TISON_Rules.txt (${mb(c.files.rules.bytes)}, ${mb(c.files.rules.gz_bytes)} download) and Cytoscape.csv, from ${esc(c.supplement)}.</p>
+  </div>`;
+}
+function renderSide(){
+  const el=$('#side');
+  if(!MANIFEST){el.innerHTML='<p class="sidenote">Loading case studies…</p>';return;}
+  el.innerHTML=`<h2 class="sideh">Ground truth</h2>
+    <p class="sidenote">Pick a published case study to compare against. Its rules and network are loaded for you, so you only add your own rules file (and, optionally, your Cytoscape.csv).</p>
+    ${MANIFEST.error?'<p class="warnline">Could not load the case studies. Open this page from the website or a local web server, not as a file.</p>':''}
+    ${state.gtError?`<p class="warnline">${esc(state.gtError)}</p>`:''}
+    <div class="gtlist">${MANIFEST.case_studies.map(gtCard).join('')}
+      <button type="button" class="gtcard${state.gt?'':' on'}" data-gt="" aria-pressed="${!state.gt}"><span class="gtt">My own original file</span><span class="gts">Upload both rules files yourself</span></button>
+    </div>
+    ${gtDetail(caseById(state.gt))}`;
+}
+$('#side').addEventListener('click',e=>{const b=e.target.closest('.gtcard');if(b)selectGT(b.dataset.gt||null);});
+function paintGTLoading(){
+  paintZone('A');
+  const g=document.getElementById('gtload');if(g)g.textContent=state.gtLoading||'';
+  if(!state.A&&state.gtLoading)$('#verdict').innerHTML='<div style="grid-column:1/-1;color:var(--ink-2)">Loading the ground truth… '+esc(state.gtLoading)+'</div>';
+}
+async function fetchText(path,prog){
+  const r=await fetch(path);
+  if(!r.ok)throw new Error(`Could not download ${path} (HTTP ${r.status}).`);
+  const chunks=[];
+  if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);prog(value.length);}}
+  else{const b=new Uint8Array(await r.arrayBuffer());chunks.push(b);prog(b.length);}
+  const blob=new Blob(chunks),head=new Uint8Array(await blob.slice(0,2).arrayBuffer());
+  if(head[0]===0x1f&&head[1]===0x8b){
+    if(typeof DecompressionStream==='undefined')throw new Error('This browser cannot unpack the ground truth. Use a current Chrome, Edge, Firefox or Safari.');
+    return await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  return await blob.text();/* the server already unpacked it */
+}
+async function selectGT(id){
+  if(!id){
+    if(!state.gt&&!state.gtLoading)return;
+    const wasGT=state.A&&state.A.gt;
+    dropGT();
+    if(wasGT){state.A=null;state.EA=null;paintZone('A');paintEdges('A');}
+    compareAll();return;
+  }
+  const c=caseById(id);if(!c)return;
+  if(state.gt===id&&state.A&&state.A.gt===id)return;
+  const my=++state.gtReq;
+  state.gt=id;state.gtError=null;
+  ['A','B'].forEach(k=>{if(state[k]&&state[k].example){state[k]=null;paintZone(k);}});
+  state.A=null;state.EA=null;paintEdges('A');
+  setHash(id);updateMode();
+  try{
+    if(!gtCache[id]){
+      const total=c.files.rules.gz_bytes+c.files.edges.gz_bytes;let done=0;
+      state.gtLoading=`Downloading… 0 of ${mb(total)}`;renderSide();compareAll();
+      const prog=n=>{done+=n;if(my!==state.gtReq)return;state.gtLoading=done<=total?`Downloading… ${mb(done)} of ${mb(total)}`:`Downloading… ${mb(done)}`;paintGTLoading();};
+      const [rt,et]=await Promise.all([fetchText(c.files.rules.path,prog),fetchText(c.files.edges.path,prog)]);
+      if(my!==state.gtReq)return;
+      state.gtLoading='Reading the rules…';paintGTLoading();await tick();
+      gtCache[id]={rules:parseRules(rt),edges:parseEdges(et)};
+    }
+    if(my!==state.gtReq)return;
+    const g=gtCache[id];
+    state.gtLoading=null;
+    state.A={name:`${c.title} ground truth`,gt:id,example:false,...g.rules};
+    state.EA={name:`Cytoscape.csv (${c.title.toLowerCase()} ground truth)`,...g.edges};
+    paintZone('A');paintEdges('A');renderSide();compareAll();
+  }catch(e){
+    if(my!==state.gtReq)return;
+    state.gt=null;state.gtLoading=null;state.gtError=String(e&&e.message||e);
+    setHash(null);updateMode();paintZone('A');renderSide();compareAll();
+  }
+}
+async function loadManifest(){
+  try{const r=await fetch('ground_truth/case_studies.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);MANIFEST=await r.json();}
+  catch(e){MANIFEST={error:true,case_studies:[]};}
+  renderSide();
+  const m=location.hash.match(/gt=([\w-]+)/);
+  if(m&&caseById(m[1]))selectGT(m[1]);
+}
+
+/* ---- wording: in ground-truth mode "original / refactored" read "ground truth / your run" ---- */
+function swapNames(s){
+  return s.replace(/\bThe refactored\b/g,'Your').replace(/\bthe refactored\b/g,'your')
+    .replace(/\b(Refactored|refactored) (has|had)\b/g,(m,w,v)=>(w[0]==='R'?'Your run ':'your run ')+v)
+    .replace(/\bRefactored\b/g,'Your run').replace(/\brefactored\b/g,'your run')
+    .replace(/\bOriginal's\b/g,'Ground truth’s').replace(/\boriginal's\b/g,'ground truth’s')
+    .replace(/\bOriginal\b/g,'Ground truth').replace(/\boriginal\b/g,'ground truth');
+}
+const NAMED=/riginal|efactored/;
+function relabelNow(){
+  const gt=!!state.gt,skip='header,.side,.rule,.zname,script,style,pre,code,.c-t,.lit';
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest(skip)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  for(let n;(n=w.nextNode());){
+    if(n.__o===undefined){if(!NAMED.test(n.data))continue;n.__o=n.data;}
+    const v=gt?swapNames(n.__o):n.__o;if(n.data!==v)n.data=v;
+  }
+  document.querySelectorAll('[title]').forEach(el=>{
+    if(el.closest('.side'))return;
+    if(el.__t===undefined){if(!NAMED.test(el.title))return;el.__t=el.title;}
+    const v=gt?swapNames(el.__t):el.__t;if(el.title!==v)el.title=v;
+  });
+}
+let relabelQueued=false;
+function relabel(now){
+  if(now){relabelNow();return;}
+  if(relabelQueued)return;relabelQueued=true;
+  queueMicrotask(()=>{relabelQueued=false;relabelNow();});
+}
+const withRelabel=f=>function(){const r=f.apply(this,arguments);relabel();return r;};
+renderList=withRelabel(renderList);renderChips=withRelabel(renderChips);renderVerdict=withRelabel(renderVerdict);
+renderNetwork=withRelabel(renderNetwork);renderCoverage=withRelabel(renderCoverage);renderCauses=withRelabel(renderCauses);
+paintZone=withRelabel(paintZone);paintEdges=withRelabel(paintEdges);
+
 loadExample();
+loadManifest();
 </script>
 </body>
 </html>

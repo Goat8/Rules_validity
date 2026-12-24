@@ -1,0 +1,4 @@
+.DS_Store
+# Raw supplementary files over GitHub's 100 MB limit (packed copies are in ground_truth/)
+Supplementary_Data_S*/05_Logical_Rules/Network_Object.json
+Supplementary_Data_S*/05_Logical_Rules/TISON_Rules.txt
